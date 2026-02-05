@@ -1,22 +1,23 @@
 import { createBrowserRouter } from "react-router";
-import Rootlayout from '../Layout/Rootlayout'
 import Home from "../page/Home/Home";
-import About from "../page/Home/About/AboutSection";
 import Project from "../page/Project/Project";
 import Team from "../page/Team/Team";
 import Contact from "../page/Contact/Contact";
 import Services from "../Components/Navbar/Service/Service";
+import RootLayout from "../Layout/RootLayout";
+import About from "../page/About/About"
 
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    Component: Rootlayout,
+    Component: RootLayout,
     children: [
       {
         index: true,
         Component: Home,
       },
+
       {
         path:  "/about",
         Component: About,

@@ -5,13 +5,19 @@ import Footer from "../Components/Navbar/Footer/Footer";
 const RootLayout = () => {
   const location = useLocation();
 
-  // যেসব page এ Navbar দেখাবে না
-  const hideNavbarRoutes = ["/", "/about", "/contact"];
+
+  const showNavbarRoutes = ["/services", "/projects", "/team"];
+
+  const shouldShowNavbar = showNavbarRoutes.includes(location.pathname);
 
   return (
     <>
-      {!hideNavbarRoutes.includes(location.pathname) && <Navbar />}
-      <Outlet />
+      {shouldShowNavbar && <Navbar />}
+
+      <main>
+        <Outlet />
+      </main>
+      
       <Footer />
     </>
   );
