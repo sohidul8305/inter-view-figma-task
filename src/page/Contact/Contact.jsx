@@ -1,93 +1,150 @@
-import React from 'react';
-import Navbar from "../../Components/Navbar/Navbar"; // আপনার পাথ অনুযায়ী চেক করুন
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import React, { useState, useEffect } from 'react';
+import {
+  FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaFacebook,
+  FaInstagram, FaWhatsapp, FaPaperPlane, FaDirections, FaGlobeAsia, FaInfoCircle
+} from "react-icons/fa";
+import { 
+  MdOutlineEmail, MdLocationPin, MdAccessTimeFilled, 
+  MdZoomIn, MdZoomOut 
+} from "react-icons/md";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
+const bangladeshDistricts = [
+  { id: 1, name: "Dhaka", bnName: "ঢাকা", position: [23.8103, 90.4125], division: "Dhaka", description: "The capital and largest city of Bangladesh." },
+  { id: 2, name: "Chattogram", bnName: "চট্টগ্রাম", position: [22.3569, 91.7832], division: "Chattogram", description: "The main seaport and second largest city." },
+  { id: 3, name: "Rajshahi", bnName: "রাজশাহী", position: [24.3745, 88.6042], division: "Rajshahi", description: "The Silk City and education hub." },
+  { id: 4, name: "Khulna", bnName: "খুলনা", position: [22.8456, 89.5403], division: "Khulna", description: "Gateway to the Sundarbans." },
+  { id: 5, name: "Sylhet", bnName: "সিলেট", position: [24.8949, 91.8687], division: "Sylhet", description: "City of tea gardens and shrines." },
+  { id: 6, name: "Barishal", bnName: "বরিশাল", position: [22.7010, 90.3535], division: "Barishal", description: "The Venice of the East." },
+  { id: 7, name: "Rangpur", bnName: "রংপুর", position: [25.7439, 89.2752], division: "Rangpur", description: "Major agricultural center in the North." },
+  { id: 8, name: "Mymensingh", bnName: "ময়মনসিংহ", position: [24.7471, 90.4203], division: "Mymensingh", description: "Center of education and culture." },
+];
+
+const MapControls = () => {
+  const map = useMap();
+  return (
+    <div className="absolute top-4 right-4 z-[1000] flex flex-col gap-2">
+      <button onClick={() => map.zoomIn()} className="bg-white p-3 rounded-xl shadow-lg hover:bg-gray-100 transition"><MdZoomIn className="text-xl" /></button>
+      <button onClick={() => map.zoomOut()} className="bg-white p-3 rounded-xl shadow-lg hover:bg-gray-100 transition"><MdZoomOut className="text-xl" /></button>
+    </div>
+  );
+};
 
 const Contact = () => {
-    return (
-        <div className="bg-white font-sans overflow-x-hidden">
-            
-            {/* ================= 1. BANNER SECTION (নেভবারসহ) ================= */}
-            <div className="relative w-full min-h-[500px] overflow-hidden">
-                {/* Background Overlay - এখানে আপনার পছন্দের ইমেজ লিঙ্ক দিন */}
-                <div 
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ 
-                        backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=2074')` 
-                    }}
-                ></div>
+  useEffect(() => {
+    delete L.Icon.Default.prototype._getIconUrl;
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
+      iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+      shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+    });
+  }, []);
 
-                {/* Navbar inside Banner */}
-                <div className="absolute top-6 left-0 w-full z-50">
-                    <Navbar />
-                </div>
+  return (
+    <div className="bg-[#f8f9fa] font-sans min-h-screen">
+      
+{/* 1. HERO BANNER */}
+<section className="relative bg-[#0b0e14] pb-24 px-6 overflow-hidden">
+  
+  <div className="absolute top-8 left-0 w-full z-50">
+  </div>
 
-                {/* Title & Breadcrumb */}
-                <div className="relative flex flex-col items-center justify-center min-h-[500px] pt-32 text-white">
-                    <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">Contact Us</h1>
-                    <div className="flex items-center gap-3 bg-white/10 backdrop-blur-md px-8 py-3 rounded-full border border-white/20">
-                        <span className="text-gray-300 font-medium">Home</span>
-                        <span className="text-blue-500 font-bold">/</span>
-                        <span className="text-blue-500 font-bold">Contact Us</span>
-                    </div>
-                </div>
-            </div>
 
-            {/* ================= 2. CONTACT INFO CARDS ================= */}
-            <section className="max-w-7xl mx-auto px-6 py-24">
-                <div className="grid md:grid-cols-3 gap-8">
-                    {/* Card 1 */}
-                    <div className="bg-white p-10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.05)] border border-gray-50 text-center group hover:bg-blue-600 transition-all duration-300">
-                        <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-all">
-                            <FaPhoneAlt size={24} />
-                        </div>
-                        <h3 className="text-xl font-bold text-[#0F172A] mb-2 group-hover:text-white">Call Us</h3>
-                        <p className="text-gray-500 group-hover:text-blue-100">+880 1234 567890</p>
-                    </div>
-
-                    {/* Card 2 */}
-                    <div className="bg-white p-10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.05)] border border-gray-50 text-center group hover:bg-blue-600 transition-all duration-300">
-                        <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-all">
-                            <FaEnvelope size={24} />
-                        </div>
-                        <h3 className="text-xl font-bold text-[#0F172A] mb-2 group-hover:text-white">Email Us</h3>
-                        <p className="text-gray-500 group-hover:text-blue-100">info@creativehub.com</p>
-                    </div>
-
-                    {/* Card 3 */}
-                    <div className="bg-white p-10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.05)] border border-gray-50 text-center group hover:bg-blue-600 transition-all duration-300">
-                        <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-white transition-all">
-                            <FaMapMarkerAlt size={24} />
-                        </div>
-                        <h3 className="text-xl font-bold text-[#0F172A] mb-2 group-hover:text-white">Our Office</h3>
-                        <p className="text-gray-500 group-hover:text-blue-100">Dhaka, Bangladesh</p>
-                    </div>
-                </div>
-            </section>
-
-            {/* ================= 3. CONTACT FORM SECTION ================= */}
-            <section className="bg-slate-50 py-24">
-                <div className="max-w-4xl mx-auto px-6 bg-white p-12 rounded-3xl shadow-xl">
-                    <div className="text-center mb-10">
-                        <span className="text-blue-600 font-bold uppercase tracking-widest text-sm">Send Message</span>
-                        <h2 className="text-4xl font-black text-[#0F172A] mt-2">Have Any Questions?</h2>
-                    </div>
-                    
-                    <form className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <input type="text" placeholder="Your Name" className="w-full px-6 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" />
-                        <input type="email" placeholder="Your Email" className="w-full px-6 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" />
-                        <input type="text" placeholder="Subject" className="w-full md:col-span-2 px-6 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500" />
-                        <textarea placeholder="Your Message" rows="5" className="w-full md:col-span-2 px-6 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-blue-500"></textarea>
-                        
-                        <div className="md:col-span-2 text-center">
-                            <button className="bg-blue-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-[#0F172A] transition-all shadow-lg shadow-blue-200">
-                                Send Message Now
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </section>
+  <div className="max-w-7xl mx-auto flex flex-col items-center text-center pt-48 md:pt-52">
+    <h1 className="text-4xl md:text-5xl font-bold text-white mb-8 tracking-widest">
+      CONTACT US
+    </h1>
+    
+    <div className="flex flex-wrap justify-center gap-6 mb-12">
+      {[FaEnvelope, FaGlobeAsia, FaPhoneAlt, FaDirections, FaInfoCircle].map((Icon, i) => (
+        <div key={i} className="w-14 h-14 rounded-full border border-gray-600 flex items-center justify-center bg-white/5 hover:bg-[#a3cf21] transition-all cursor-pointer">
+          <Icon className="text-white text-xl" />
         </div>
-    );
+      ))}
+    </div>
+  </div>
+</section>
+
+      {/* 2. CONTACT INFO CARDS */}
+      <section className="max-w-7xl mx-auto px-6 -mt-12 mb-20 relative z-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {[
+            { icon: <MdLocationPin />, title: "Address", text: "Uttara Sector 03, Dhaka" },
+            { icon: <FaPhoneAlt />, title: "Phone", text: "+880 1627 204348" },
+            { icon: <MdOutlineEmail />, title: "Email", text: "info@creativehub.com" },
+            { icon: <MdAccessTimeFilled />, title: "Hours", text: "Sun - Thu, 9AM - 6PM" }
+          ].map((item, index) => (
+            <div key={index} className="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center text-center hover:-translate-y-2 transition-transform border-b-4 border-[#a3cf21]">
+              <div className="text-3xl text-blue-600 mb-4">{item.icon}</div>
+              <h3 className="font-bold text-gray-800 mb-2">{item.title}</h3>
+              <p className="text-gray-500 text-sm">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. FORM SECTION */}
+      <section className="max-w-6xl mx-auto px-6 mb-24">
+        <div className="bg-[#1a1c23] rounded-[30px] overflow-hidden shadow-2xl flex flex-col lg:flex-row">
+          <div className="lg:w-2/5 p-12 bg-[#242730] text-white relative">
+            <h2 className="text-3xl font-bold mb-2">Contact <span className="text-[#a3cf21]">Information</span></h2>
+            <p className="text-gray-400 mb-10">Say something to start a live chat!</p>
+            <div className="space-y-8">
+              <div className="flex items-center gap-4"><FaPhoneAlt className="text-[#a3cf21]" /> <span>+880 1627 204348</span></div>
+              <div className="flex items-center gap-4"><FaEnvelope className="text-[#a3cf21]" /> <span>molshakil@gmail.com</span></div>
+              <div className="flex items-center gap-4"><FaMapMarkerAlt className="text-[#a3cf21]" /> <span>Dhaka, Uttara, Sector #03</span></div>
+            </div>
+            <div className="flex gap-5 mt-20">
+              <FaFacebook className="cursor-pointer hover:text-[#a3cf21]" />
+              <FaWhatsapp className="cursor-pointer hover:text-[#a3cf21]" />
+              <FaInstagram className="cursor-pointer hover:text-[#a3cf21]" />
+            </div>
+          </div>
+
+          <div className="lg:w-3/5 p-12">
+            <form className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="border-b border-gray-700 pb-2">
+                <label className="text-[10px] text-gray-400 block uppercase">First Name</label>
+                <input type="text" className="bg-transparent w-full text-white outline-none" />
+              </div>
+              <div className="border-b border-gray-700 pb-2">
+                <label className="text-[10px] text-gray-400 block uppercase">Last Name</label>
+                <input type="text" className="bg-transparent w-full text-white outline-none" />
+              </div>
+              <div className="md:col-span-2 border-b border-gray-700 pb-2">
+                <label className="text-[10px] text-gray-400 block uppercase">Email</label>
+                <input type="email" className="bg-transparent w-full text-white outline-none" />
+              </div>
+              <div className="md:col-span-2 border-b border-gray-700 pb-2">
+                <label className="text-[10px] text-gray-400 block uppercase">Message</label>
+                <textarea className="bg-transparent w-full text-white outline-none h-20 resize-none"></textarea>
+              </div>
+              <div className="md:col-span-2 flex justify-end">
+                <button type="button" className="bg-[#a3cf21] text-black px-10 py-3 rounded-xl font-bold hover:bg-white transition-all flex items-center gap-2">
+                  Send Message <FaPaperPlane />
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. MAP SECTION */}
+      <section className="w-full h-[500px] border-t border-gray-200">
+        <MapContainer center={[23.6850, 90.3563]} zoom={7} style={{ height: '100%', width: '100%' }}>
+          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+          <MapControls />
+          {bangladeshDistricts.map(district => (
+            <Marker key={district.id} position={district.position}>
+              <Popup>{district.bnName}</Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+      </section>
+    </div>
+  );
 };
 
 export default Contact;

@@ -1,11 +1,9 @@
 import React from "react";
-import Navbar from "../../Components/Navbar/Navbar"; // পাথটি আপনার ফোল্ডার স্ট্রাকচার অনুযায়ী চেক করে নিন
 import { FaCheck, FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 const About = () => {
-  // টিম মেম্বার ডাটা
   const teamMembers = [
-    { 
+    {
       id: 1, 
       name: "Md Shofik Mirza", 
       role: "Full Stack Web Developer Specialist Backend and UI/UX Designer In Creative Hub IT Agency", 
@@ -40,7 +38,7 @@ const About = () => {
 
         {/* Navbar inside Banner */}
         <div className="absolute top-6 left-0 w-full z-50">
-          <Navbar />
+          {/* <Navbar /> */}
         </div>
 
         {/* Title & Breadcrumb */}
