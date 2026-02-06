@@ -53,7 +53,7 @@ const Navbar = () => {
         {/* ================= DESKTOP BUTTON ================= */}
         <div className="hidden lg:flex">
           <Link
-            to="/quote"
+            to="/team"
             className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-2 rounded-full text-sm font-semibold transition group"
           >
             Get A Quote
@@ -99,7 +99,7 @@ const Navbar = () => {
             <li><Link to="/contact">Contact</Link></li>
             <li className="mt-3">
               <Link
-                to="/quote"
+                to="/service"
                 className="bg-blue-700 text-white w-full text-center py-2 rounded-full text-sm font-semibold"
               >
                 Get A Quote
