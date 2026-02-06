@@ -46,6 +46,7 @@ const Navbar = () => {
           <li><NavLink to="/services" className={navLinkStyles}>Services</NavLink></li>
           <li><NavLink to="/projects" className={navLinkStyles}>Projects</NavLink></li>
           <li><NavLink to="/team" className={navLinkStyles}>Team</NavLink></li>
+          <li><NavLink to="/list_member" className={navLinkStyles}>List Member</NavLink></li>
           <li><NavLink to="/contact" className={navLinkStyles}>Contact</NavLink></li>
         </ul>
 

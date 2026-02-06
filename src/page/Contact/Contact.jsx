@@ -3,9 +3,9 @@ import {
   FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, FaFacebook,
   FaInstagram, FaWhatsapp, FaPaperPlane, FaDirections, FaGlobeAsia, FaInfoCircle
 } from "react-icons/fa";
-import { 
+import {
   MdOutlineEmail, MdLocationPin, MdAccessTimeFilled, 
-  MdZoomIn, MdZoomOut 
+  MdZoomIn, MdZoomOut
 } from "react-icons/md";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
